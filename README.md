@@ -2,6 +2,8 @@
 
 A food-delivery microservices architecture built with **Node.js**, **Express 5**, **PostgreSQL**, **MongoDB**, and **RabbitMQ** behind a single **API Gateway**.
 
+**Live API Documentation:** https://dhruv-ozha-s-team.docs.buildwithfern.com/
+
 ## Architecture
 
 ```
@@ -37,6 +39,9 @@ zomato-microservice/
 ├── api-gateway/
 │   ├── .env
 │   └── src/server.js
+├── postman/
+│   ├── Zomato Microservices API Testing.postman_collection.json
+│   └── Zomato Local.postman_environment.json
 └── services/
     ├── user-order-service/
     │   ├── .env
@@ -137,6 +142,29 @@ cd services/delivery-service && npm start
 ```
 
 Use `npm run dev` in any service to run with `nodemon`.
+
+---
+
+## Postman Collection & API Docs
+
+- **Online API Docs:** https://dhruv-ozha-s-team.docs.buildwithfern.com/
+- **Collection:** `postman/Zomato Microservices API Testing.postman_collection.json`
+- **Environment:** `postman/Zomato Local.postman_environment.json`
+
+### Setup in Postman
+1. Import both JSON files from the `postman/` folder into Postman.
+2. Select the **Zomato Local** environment and set the service URLs:
+   - `baseUrl`: `http://localhost:4000`
+   - `userServiceUrl`: `http://localhost:5001`
+   - `restaurantServiceUrl`: `http://localhost:5002`
+   - `deliveryServiceUrl`: `http://localhost:5003`
+3. Tokens and IDs (`userToken`, `riderToken`, `customerEmail`, `riderEmail`, `restaurantId`, `foodId`, `orderId`, `taskId`) are populated as you run the folders in order:
+   1. **Health Checks** — Gateway (`:4000`) + all 3 services (`:5001`, `:5002`, `:5003`)
+   2. **Customer Authentication** — Register & login customer
+   3. **Restaurant Service** — Create/list restaurants and add/list food items
+   4. **Order Service** — Create, list, get, and cancel orders
+   5. **Rider Authentication** — Register, login, profile, go online, check status
+   6. **Delivery Service** — Create delivery request → accept → start pickup → arrive at restaurant → confirm pickup → start delivery → arrive at customer → verify order status
 
 ---
 
