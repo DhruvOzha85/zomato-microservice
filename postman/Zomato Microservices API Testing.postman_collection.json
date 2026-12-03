@@ -1,0 +1,2643 @@
+{
+  "info": {
+    "_postman_id": "d2f08a3f-a713-427e-bb50-335ed9ae6856",
+    "name": "Zomato Microservices API Testing",
+    "description": "# Zomato Microservices API Testing\n\n## Project Overview\n\nThis Postman collection contains API requests and test cases for the Zomato Microservices Backend.\n\nThe backend is built using Node.js, Express.js, PostgreSQL, MongoDB and RabbitMQ.\n\n## Architecture\n\nThe application consists of four main components:\n\n1. **API Gateway** – Port 4000\n    \n2. **User & Order Service** – Port 5001 (PostgreSQL)\n    \n3. **Restaurant Service** – Port 5002 (MongoDB)\n    \n4. **Delivery Service** – Port 5003 (MongoDB)\n    \n\nRabbitMQ is used for asynchronous communication between services.\n\n## Base URL\n\n`http://localhost:4000`\n\n## Authentication\n\nThe application uses JWT authentication.\n\n- Customer authentication: Register and login through `/api/auth`.\n    \n- Rider authentication: Register and login through `/api/riders`.\n    \n- Protected customer order routes require a customer JWT.\n    \n- Protected rider routes require a rider JWT.\n    \n\nCustomer and rider tokens are separate.\n\n## Testing Modules\n\n- Health Checks\n    \n- Customer Authentication\n    \n- Restaurant Management\n    \n- Food/Menu Management\n    \n- Order Management\n    \n- Rider Authentication\n    \n- Delivery Management\n    \n- Negative Testing\n    \n\n## Testing Objectives\n\n- Verify API endpoints and HTTP status codes.\n    \n- Validate request and response bodies.\n    \n- Test JWT authentication and authorization.\n    \n- Verify CRUD operations and database persistence.\n    \n- Validate delivery status transitions.\n    \n- Verify RabbitMQ-based inter-service communication.\n    \n- Test invalid inputs and error handling.\n    \n\n## Prerequisites\n\n- Node.js\n    \n- PostgreSQL\n    \n- MongoDB\n    \n- RabbitMQ\n    \n- All four backend components running locally.\n    \n\n## Note\n\nThis collection is configured for local development. Update the base URL when using a deployed backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50839208",
+    "_collection_link": "https://go.postman.co/collection/50839208-d2f08a3f-a713-427e-bb50-335ed9ae6856?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Health Checks",
+      "item": [
+        {
+          "name": "Gateway Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Gateway Health",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/health",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "health"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "39"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"27-PPmyri9Nd83v8HvXdR7UkYoIX/k\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 03 Dec 2026 04:53:45 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"service\": \"api-gateway\",\n  \"status\": \"OK\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "User & Order Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{userServiceUrl}}/health",
+              "host": [
+                "{{userServiceUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "User & Order Health",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{userServiceUrl}}/health",
+                  "host": [
+                    "{{userServiceUrl}}"
+                  ],
+                  "path": [
+                    "health"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "46"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"2e-vedQbVo+QZ2n28lqaM/isYS+MSQ\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 03 Dec 2026 04:54:34 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"service\": \"user-order-service\",\n  \"status\": \"OK\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Restaurant Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{restaurantServiceUrl}}/health",
+              "host": [
+                "{{restaurantServiceUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Restaurant Health",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{restaurantServiceUrl}}/health",
+                  "host": [
+                    "{{restaurantServiceUrl}}"
+                  ],
+                  "path": [
+                    "health"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "46"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"2e-aPqE+k2Gy4uoCG83XqP7VNuGeZI\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 03 Dec 2026 04:55:49 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"service\": \"restaurant-service\",\n  \"status\": \"OK\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delivery Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{deliveryServiceUrl}}/health",
+              "host": [
+                "{{deliveryServiceUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Delivery Health",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{deliveryServiceUrl}}/health",
+                  "host": [
+                    "{{deliveryServiceUrl}}"
+                  ],
+                  "path": [
+                    "health"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "44"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"2c-6EwpBFbgXsw4x5HFq8X3jTi5BCY\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 03 Dec 2026 04:56:21 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"service\": \"delivery-service\",\n  \"status\": \"OK\"\n}"
+            }
+          ]
+        }
+      ],
+      "description": "Verifies that the API Gateway and all backend microservices are running and accessible."
+    },
+    {
+      "name": "Customer Authentication",
+      "item": [
+        {
+          "name": "Register Customer",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set(",
+                  "    \"customerEmail\",",
+                  "    \"dhruv.postman.\" + Date.now() + \"@example.com\"",
+                  ");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Dhruv Ozha\",\r\n  \"email\": \"{{customerEmail}}\",\r\n  \"password\": \"Test@12345\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Register Customer",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Dhruv Ozha\",\r\n  \"email\": \"{{customerEmail}}\",\r\n  \"password\": \"Test@12345\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "168"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"a8-A9OojEJ/dxt7g6zEjPiY7XQbrDU\""
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 03 Dec 2026 04:59:27 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"User registered successfully\",\n  \"user\": {\n    \"id\": 4,\n    \"name\": \"Dhruv Ozha\",\n    \"email\": \"dhruv.postman.1796273966315@example.com\",\n    \"created_at\": \"2026-12-03T04:59:27.285Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login Customer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Login successful\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.environment.set(",
+                  "    \"userToken\",",
+                  "    response.token",
+                  ");",
+                  "",
+                  "pm.test(\"User token generated\", function () {",
+                  "    pm.expect(response.token).to.be.a(\"string\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"{{customerEmail}}\",\r\n  \"password\": \"Test@12345\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Login Customer",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"email\": \"{{customerEmail}}\",\r\n  \"password\": \"Test@12345\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "245"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"f5-F+3Gfu4/Ws5D10hoVCaZh5h0CCE\""
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 03 Dec 2026 05:01:24 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Login successful\",\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwiZW1haWwiOiJkaHJ1di5wb3N0bWFuLjE3OTYyNzM5NjYzMTVAZXhhbXBsZS5jb20iLCJpYXQiOjE3OTYyNzQwODQsImV4cCI6MTc5NjM2MDQ4NH0.duc06M0-wW4QECpyy9_6K62ujldAyMrp9woh6mBHFd0\"\n}"
+            }
+          ]
+        }
+      ],
+      "description": "Tests customer registration and login using email and password. Validates JWT token generation."
+    },
+    {
+      "name": "Restaurant Service",
+      "item": [
+        {
+          "name": "Create Restaurant",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.environment.set(",
+                  "    \"restaurantId\",",
+                  "    response.restaurant._id",
+                  ");",
+                  "",
+                  "pm.test(\"Restaurant created\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Dhruv's Kitchen\",\r\n  \"address\": \"Kalol, Gujarat, India\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/restaurants",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "restaurants"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Create Restaurant",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Dhruv's Kitchen\",\r\n  \"address\": \"Kalol, Gujarat, India\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/restaurants",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "restaurants"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "225"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"e1-/rZeyU+7jUoxPDq1s2KJqCG+l+o\""
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 03 Dec 2026 05:02:54 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Restaurant created\",\n  \"restaurant\": {\n    \"name\": \"Dhruv's Kitchen\",\n    \"address\": \"Kalol, Gujarat, India\",\n    \"_id\": \"6b10f7fedf34e1534a4fabdb\",\n    \"createdAt\": \"2026-12-03T05:02:54.868Z\",\n    \"updatedAt\": \"2026-12-03T05:02:54.868Z\",\n    \"__v\": 0\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get All Restaurants",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/restaurants",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "restaurants"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get All Restaurants",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/restaurants",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "restaurants"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "557"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"22d-7lqbOo8ohhwaXOHvqa/Xfyv2sDE\""
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 03 Dec 2026 05:03:55 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"restaurants\": [\n    {\n      \"_id\": \"6b10f7fedf34e1534a4fabdb\",\n      \"name\": \"Dhruv's Kitchen\",\n      \"address\": \"Kalol, Gujarat, India\",\n      \"createdAt\": \"2026-12-03T05:02:54.868Z\",\n      \"updatedAt\": \"2026-12-03T05:02:54.868Z\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6b10f7efdf34e1534a4fabda\",\n      \"name\": \"Dhruv's Kitchen\",\n      \"address\": \"Kalol, Gujarat, India\",\n      \"createdAt\": \"2026-12-03T05:02:39.159Z\",\n      \"updatedAt\": \"2026-12-03T05:02:39.159Z\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6b10f7ebdf34e1534a4fabd9\",\n      \"name\": \"Dhruv's Kitchen\",\n      \"address\": \"Kalol, Gujarat, India\",\n      \"createdAt\": \"2026-12-03T05:02:35.117Z\",\n      \"updatedAt\": \"2026-12-03T05:02:35.117Z\",\n      \"__v\": 0\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Restaurant By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/restaurants/{{restaurantId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "restaurants",
+                "{{restaurantId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get Restaurant By ID",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/restaurants/{{restaurantId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "restaurants",
+                    "{{restaurantId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "194"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"c2-U8vFn1gM6KwmWJRN4GTB2SURCWw\""
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 03 Dec 2026 05:05:48 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"restaurant\": {\n    \"_id\": \"6b10f7fedf34e1534a4fabdb\",\n    \"name\": \"Dhruv's Kitchen\",\n    \"address\": \"Kalol, Gujarat, India\",\n    \"createdAt\": \"2026-12-03T05:02:54.868Z\",\n    \"updatedAt\": \"2026-12-03T05:02:54.868Z\",\n    \"__v\": 0\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Add Food Item",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.environment.set(",
+                  "    \"foodId\",",
+                  "    response.food._id",
+                  ");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Paneer Tikka\",\r\n  \"price\": 250\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/restaurants/{{restaurantId}}/foods",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "restaurants",
+                "{{restaurantId}}",
+                "foods"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Add Food Item",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Paneer Tikka\",\r\n  \"price\": 250\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/restaurants/{{restaurantId}}/foods",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "restaurants",
+                    "{{restaurantId}}",
+                    "foods"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "230"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"e6-iFj71zqSAxTxL4WD+B8eOq9qBc8\""
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 03 Dec 2026 05:07:45 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Food created\",\n  \"food\": {\n    \"restaurantId\": \"6b10f7fedf34e1534a4fabdb\",\n    \"name\": \"Paneer Tikka\",\n    \"price\": 250,\n    \"_id\": \"6b10f92135911614eaec034c\",\n    \"createdAt\": \"2026-12-03T05:07:45.299Z\",\n    \"updatedAt\": \"2026-12-03T05:07:45.299Z\",\n    \"__v\": 0\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get All Food Items",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/restaurants/{{restaurantId}}/foods",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "restaurants",
+                "{{restaurantId}}",
+                "foods"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get All Food Items",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/restaurants/{{restaurantId}}/foods",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "restaurants",
+                    "{{restaurantId}}",
+                    "foods"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "405"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"195-xCv9r2jwqhsIsW2Ulq00u29drKc\""
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 03 Dec 2026 05:08:12 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"foods\": [\n    {\n      \"_id\": \"6b10f92135911614eaec034c\",\n      \"restaurantId\": \"6b10f7fedf34e1534a4fabdb\",\n      \"name\": \"Paneer Tikka\",\n      \"price\": 250,\n      \"createdAt\": \"2026-12-03T05:07:45.299Z\",\n      \"updatedAt\": \"2026-12-03T05:07:45.299Z\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6b10f90235911614eaec034b\",\n      \"restaurantId\": \"6b10f7fedf34e1534a4fabdb\",\n      \"name\": \"Paneer Tikka\",\n      \"price\": 250,\n      \"createdAt\": \"2026-12-03T05:07:14.261Z\",\n      \"updatedAt\": \"2026-12-03T05:07:14.261Z\",\n      \"__v\": 0\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ],
+      "description": "Tests restaurant creation, restaurant listing, restaurant details and menu item management."
+    },
+    {
+      "name": "Order Service",
+      "item": [
+        {
+          "name": "Create Order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.environment.set(",
+                  "    \"orderId\",",
+                  "    String(response.order.id)",
+                  ");",
+                  "",
+                  "pm.test(\"Order created successfully\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"restaurantId\": \"{{restaurantId}}\",\r\n  \"items\": [\r\n    {\r\n      \"name\": \"Paneer Tikka\",\r\n      \"quantity\": 2\r\n    }\r\n  ],\r\n  \"totalAmount\": 500,\r\n  \"deliveryAddress\": \"Hostel, Kalol, Gujarat\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Create Order",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"restaurantId\": \"{{restaurantId}}\",\r\n  \"items\": [\r\n    {\r\n      \"name\": \"Paneer Tikka\",\r\n      \"quantity\": 2\r\n    }\r\n  ],\r\n  \"totalAmount\": 500,\r\n  \"deliveryAddress\": \"Hostel, Kalol, Gujarat\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/orders",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "orders"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "285"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"11d-dL1kt79n1ZxBVVhjqdpmCm80WAM\""
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 03 Dec 2026 05:13:58 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Order created successfully\",\n  \"order\": {\n    \"id\": 2,\n    \"user_id\": 4,\n    \"restaurant_id\": \"6b10f7fedf34e1534a4fabdb\",\n    \"items\": [\n      {\n        \"name\": \"Paneer Tikka\",\n        \"quantity\": 2\n      }\n    ],\n    \"total_amount\": \"500.00\",\n    \"delivery_address\": \"Hostel, Kalol, Gujarat\",\n    \"status\": \"PLACED\",\n    \"created_at\": \"2026-12-03T05:13:58.696Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get All Orders",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get All Orders",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/orders",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "orders"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "237"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"ed-qpcBkJdjr7OLlcZrvMai28BC+qA\""
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 03 Dec 2026 05:13:09 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"orders\": [\n    {\n      \"id\": 1,\n      \"restaurant_id\": \"6b10f7fedf34e1534a4fabdb\",\n      \"items\": [\n        {\n          \"name\": \"Paneer Tikka\",\n          \"quantity\": 2\n        }\n      ],\n      \"total_amount\": \"500.00\",\n      \"delivery_address\": \"Hostel, Kalol, Gujarat\",\n      \"status\": \"PLACED\",\n      \"created_at\": \"2026-12-03T05:12:02.326Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Single Order",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get Single Order",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/orders/{{orderId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "orders",
+                    "{{orderId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "234"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"ea-ej7E9aF9RTTlQ7/R7o7QugH87+0\""
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 03 Dec 2026 05:14:17 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"order\": {\n    \"id\": 2,\n    \"restaurant_id\": \"6b10f7fedf34e1534a4fabdb\",\n    \"items\": [\n      {\n        \"name\": \"Paneer Tikka\",\n        \"quantity\": 2\n      }\n    ],\n    \"total_amount\": \"500.00\",\n    \"delivery_address\": \"Hostel, Kalol, Gujarat\",\n    \"status\": \"PLACED\",\n    \"created_at\": \"2026-12-03T05:13:58.696Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Cancel Order",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderId}}",
+                "cancel"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Cancel Order",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/orders/{{orderId}}/cancel",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "orders",
+                    "{{orderId}}",
+                    "cancel"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "277"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"115-aS6rs3we+eOI80ZtNYHzGn87aGA\""
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 03 Dec 2026 05:15:15 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Order cancelled\",\n  \"order\": {\n    \"id\": 2,\n    \"user_id\": 4,\n    \"restaurant_id\": \"6b10f7fedf34e1534a4fabdb\",\n    \"items\": [\n      {\n        \"name\": \"Paneer Tikka\",\n        \"quantity\": 2\n      }\n    ],\n    \"total_amount\": \"500.00\",\n    \"delivery_address\": \"Hostel, Kalol, Gujarat\",\n    \"status\": \"CANCELLED\",\n    \"created_at\": \"2026-12-03T05:13:58.696Z\"\n  }\n}"
+            }
+          ]
+        }
+      ],
+      "description": "Tests order creation, customer-specific order listing, order retrieval and order cancellation. Requires customer JWT authentication."
+    },
+    {
+      "name": "Rider Authentication",
+      "item": [
+        {
+          "name": "Register Rider",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set(",
+                  "    \"riderEmail\",",
+                  "    \"rider.postman.\" + Date.now() + \"@example.com\"",
+                  ");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Dhruv Rider\",\r\n  \"email\": \"{{riderEmail}}\",\r\n  \"password\": \"Rider@12345\",\r\n  \"phone\": \"9876543210\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/riders/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "riders",
+                "register"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Register Rider",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Dhruv Rider\",\r\n  \"email\": \"{{riderEmail}}\",\r\n  \"password\": \"Rider@12345\",\r\n  \"phone\": \"9876543210\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/riders/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "riders",
+                    "register"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "324"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"144-V70AqczgZzDPA+yoFLhObdIgsw0\""
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 03 Dec 2026 05:16:49 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Rider registered successfully\",\n  \"rider\": {\n    \"name\": \"Dhruv Rider\",\n    \"email\": \"rider.postman.1796275006870@example.com\",\n    \"phone\": \"9876543210\",\n    \"availability\": \"offline\",\n    \"activeTask\": null,\n    \"tokenVersion\": 0,\n    \"_id\": \"6b10fb41e6d7b06fe69b1ea9\",\n    \"createdAt\": \"2026-12-03T05:16:49.230Z\",\n    \"updatedAt\": \"2026-12-03T05:16:49.230Z\",\n    \"__v\": 0\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login Rider",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.environment.set(",
+                  "    \"riderToken\",",
+                  "    response.token",
+                  ");",
+                  "",
+                  "pm.test(\"Rider login successful\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(response.token).to.be.a(\"string\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"{{riderEmail}}\",\r\n  \"password\": \"Rider@12345\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/riders/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "riders",
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Login Rider",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"email\": \"{{riderEmail}}\",\r\n  \"password\": \"Rider@12345\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/riders/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "riders",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "486"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"1e6-O7J/TOW4avZZv6ac1mDByKr880M\""
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 03 Dec 2026 05:17:48 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTBmYjQxZTZkN2IwNmZlNjliMWVhOSIsInRva2VuVmVyc2lvbiI6MCwiaWF0IjoxNzk2Mjc1MDY4LCJleHAiOjE3OTY4Nzk4Njh9.LsGiarE2nj-qfvC2pUcND28WjfYar9TXQxTvIY9r0VU\",\n  \"rider\": {\n    \"_id\": \"6b10fb41e6d7b06fe69b1ea9\",\n    \"name\": \"Dhruv Rider\",\n    \"email\": \"rider.postman.1796275006870@example.com\",\n    \"phone\": \"9876543210\",\n    \"availability\": \"offline\",\n    \"activeTask\": null,\n    \"tokenVersion\": 0,\n    \"createdAt\": \"2026-12-03T05:16:49.230Z\",\n    \"updatedAt\": \"2026-12-03T05:16:49.230Z\",\n    \"__v\": 0\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Rider Profile",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{riderToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/riders/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "riders",
+                "profile"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get Rider Profile",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/riders/profile",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "riders",
+                    "profile"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "282"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"11a-JAqgLUxa/YYCt2Fvb5p2I2GfnXM\""
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 03 Dec 2026 05:18:27 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"rider\": {\n    \"_id\": \"6b10fb41e6d7b06fe69b1ea9\",\n    \"name\": \"Dhruv Rider\",\n    \"email\": \"rider.postman.1796275006870@example.com\",\n    \"phone\": \"9876543210\",\n    \"availability\": \"offline\",\n    \"activeTask\": null,\n    \"tokenVersion\": 0,\n    \"createdAt\": \"2026-12-03T05:16:49.230Z\",\n    \"updatedAt\": \"2026-12-03T05:16:49.230Z\",\n    \"__v\": 0\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Make Rider Online",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{riderToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/riders/status/online",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "riders",
+                "status",
+                "online"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Make Rider Online",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/riders/status/online",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "riders",
+                    "status",
+                    "online"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "57"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"39-fZXBwJyp+CKtcVSO+hiGFvc1l/8\""
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 03 Dec 2026 05:20:48 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Rider is now online\",\n  \"availability\": \"online\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Check Rider Status",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{riderToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/riders/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "riders",
+                "status"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Check Rider Status",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/riders/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "riders",
+                    "status"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "43"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"2b-/UbsV14Z+4u+VxanmawFBpYrSaE\""
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 03 Dec 2026 05:42:40 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"availability\": \"online\",\n  \"activeTask\": null\n}"
+            }
+          ]
+        }
+      ],
+      "description": "Tests rider registration, login, profile retrieval, availability management and logout."
+    },
+    {
+      "name": "Delivery Service",
+      "item": [
+        {
+          "name": "Create Delivery Request",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.environment.set(",
+                  "    \"taskId\",",
+                  "    response.task._id",
+                  ");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"orderId\": \"{{orderId}}\",\r\n  \"restaurantId\": \"{{restaurantId}}\",\r\n  \"pickupAddress\": \"Dhruv's Kitchen, Kalol\",\r\n  \"deliveryAddress\": \"Hostel, Kalol, Gujarat\",\r\n  \"items\": [\r\n    {\r\n      \"name\": \"Paneer Tikka\",\r\n      \"quantity\": 2\r\n    }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/riders/delivery/request",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "riders",
+                "delivery",
+                "request"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Create Delivery Request",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"orderId\": \"{{orderId}}\",\r\n  \"restaurantId\": \"{{restaurantId}}\",\r\n  \"pickupAddress\": \"Dhruv's Kitchen, Kalol\",\r\n  \"deliveryAddress\": \"Hostel, Kalol, Gujarat\",\r\n  \"items\": [\r\n    {\r\n      \"name\": \"Paneer Tikka\",\r\n      \"quantity\": 2\r\n    }\r\n  ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/riders/delivery/request",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "riders",
+                    "delivery",
+                    "request"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "603"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"25b-f12B405xyPT8kq17zP/n8MIeijk\""
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 03 Dec 2026 05:23:12 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Delivery request sent to rider\",\n  \"task\": {\n    \"deliveryBoy\": \"6b10fb41e6d7b06fe69b1ea9\",\n    \"orderId\": \"2\",\n    \"restaurantId\": \"6b10f7fedf34e1534a4fabdb\",\n    \"pickupAddress\": \"Dhruv's Kitchen, Kalol\",\n    \"deliveryAddress\": \"Hostel, Kalol, Gujarat\",\n    \"items\": [\n      {\n        \"name\": \"Paneer Tikka\",\n        \"quantity\": 2,\n        \"_id\": \"6b10fcc0e6d7b06fe69b1ead\"\n      }\n    ],\n    \"status\": \"offered\",\n    \"responseAt\": null,\n    \"pickupStartedAt\": null,\n    \"arrivedAtRestaurantAt\": null,\n    \"pickedUpAt\": null,\n    \"deliveryStartedAt\": null,\n    \"deliveredAt\": null,\n    \"cancelledAt\": null,\n    \"_id\": \"6b10fcc0e6d7b06fe69b1eac\",\n    \"createdAt\": \"2026-12-03T05:23:12.116Z\",\n    \"updatedAt\": \"2026-12-03T05:23:12.116Z\",\n    \"__v\": 0\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Accept Delivery",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{riderToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/riders/delivery/{{taskId}}/accept",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "riders",
+                "delivery",
+                "{{taskId}}",
+                "accept"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Accept Delivery",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/riders/delivery/{{taskId}}/accept",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "riders",
+                    "delivery",
+                    "{{taskId}}",
+                    "accept"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "613"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"265-aHVcsJubDD13mcctvKZR9FZyckI\""
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 03 Dec 2026 05:24:06 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Delivery accepted\",\n  \"task\": {\n    \"_id\": \"6b10fcc0e6d7b06fe69b1eac\",\n    \"deliveryBoy\": \"6b10fb41e6d7b06fe69b1ea9\",\n    \"orderId\": \"2\",\n    \"restaurantId\": \"6b10f7fedf34e1534a4fabdb\",\n    \"pickupAddress\": \"Dhruv's Kitchen, Kalol\",\n    \"deliveryAddress\": \"Hostel, Kalol, Gujarat\",\n    \"items\": [\n      {\n        \"name\": \"Paneer Tikka\",\n        \"quantity\": 2,\n        \"_id\": \"6b10fcc0e6d7b06fe69b1ead\"\n      }\n    ],\n    \"status\": \"accepted\",\n    \"responseAt\": \"2026-12-03T05:24:06.318Z\",\n    \"pickupStartedAt\": null,\n    \"arrivedAtRestaurantAt\": null,\n    \"pickedUpAt\": null,\n    \"deliveryStartedAt\": null,\n    \"deliveredAt\": null,\n    \"cancelledAt\": null,\n    \"createdAt\": \"2026-12-03T05:23:12.116Z\",\n    \"updatedAt\": \"2026-12-03T05:24:06.320Z\",\n    \"__v\": 0\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Start Pickup",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{riderToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/riders/delivery/{{taskId}}/start-pickup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "riders",
+                "delivery",
+                "{{taskId}}",
+                "start-pickup"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Start Pickup",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/riders/delivery/{{taskId}}/start-pickup",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "riders",
+                    "delivery",
+                    "{{taskId}}",
+                    "start-pickup"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "648"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"288-KGiUGfw+BURyNqG6GLZAOS/nUTQ\""
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 03 Dec 2026 05:24:50 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Status updated to picking_up\",\n  \"task\": {\n    \"_id\": \"6b10fcc0e6d7b06fe69b1eac\",\n    \"deliveryBoy\": \"6b10fb41e6d7b06fe69b1ea9\",\n    \"orderId\": \"2\",\n    \"restaurantId\": \"6b10f7fedf34e1534a4fabdb\",\n    \"pickupAddress\": \"Dhruv's Kitchen, Kalol\",\n    \"deliveryAddress\": \"Hostel, Kalol, Gujarat\",\n    \"items\": [\n      {\n        \"name\": \"Paneer Tikka\",\n        \"quantity\": 2,\n        \"_id\": \"6b10fcc0e6d7b06fe69b1ead\"\n      }\n    ],\n    \"status\": \"picking_up\",\n    \"responseAt\": \"2026-12-03T05:24:06.318Z\",\n    \"pickupStartedAt\": \"2026-12-03T05:24:50.243Z\",\n    \"arrivedAtRestaurantAt\": null,\n    \"pickedUpAt\": null,\n    \"deliveryStartedAt\": null,\n    \"deliveredAt\": null,\n    \"cancelledAt\": null,\n    \"createdAt\": \"2026-12-03T05:23:12.116Z\",\n    \"updatedAt\": \"2026-12-03T05:24:50.244Z\",\n    \"__v\": 0\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Arrive At Restaurant",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{riderToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/riders/delivery/{{taskId}}/arrive-restaurant",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "riders",
+                "delivery",
+                "{{taskId}}",
+                "arrive-restaurant"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Arrive At Restaurant",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/riders/delivery/{{taskId}}/arrive-restaurant",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "riders",
+                    "delivery",
+                    "{{taskId}}",
+                    "arrive-restaurant"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "692"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"2b4-Lv5U8FA/v/Z+AvKk7gDCl9089P8\""
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 03 Dec 2026 05:25:45 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Status updated to arrived_at_restaurant\",\n  \"task\": {\n    \"_id\": \"6b10fcc0e6d7b06fe69b1eac\",\n    \"deliveryBoy\": \"6b10fb41e6d7b06fe69b1ea9\",\n    \"orderId\": \"2\",\n    \"restaurantId\": \"6b10f7fedf34e1534a4fabdb\",\n    \"pickupAddress\": \"Dhruv's Kitchen, Kalol\",\n    \"deliveryAddress\": \"Hostel, Kalol, Gujarat\",\n    \"items\": [\n      {\n        \"name\": \"Paneer Tikka\",\n        \"quantity\": 2,\n        \"_id\": \"6b10fcc0e6d7b06fe69b1ead\"\n      }\n    ],\n    \"status\": \"arrived_at_restaurant\",\n    \"responseAt\": \"2026-12-03T05:24:06.318Z\",\n    \"pickupStartedAt\": \"2026-12-03T05:24:50.243Z\",\n    \"arrivedAtRestaurantAt\": \"2026-12-03T05:25:45.125Z\",\n    \"pickedUpAt\": null,\n    \"deliveryStartedAt\": null,\n    \"deliveredAt\": null,\n    \"cancelledAt\": null,\n    \"createdAt\": \"2026-12-03T05:23:12.116Z\",\n    \"updatedAt\": \"2026-12-03T05:25:45.126Z\",\n    \"__v\": 0\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Confirm Food Pickup",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{riderToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/riders/delivery/{{taskId}}/confirm-pickup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "riders",
+                "delivery",
+                "{{taskId}}",
+                "confirm-pickup"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Confirm Food Pickup",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/riders/delivery/{{taskId}}/confirm-pickup",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "riders",
+                    "delivery",
+                    "{{taskId}}",
+                    "confirm-pickup"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "690"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"2b2-4MFcYRo+oht0eR/sgbWLqUOq7is\""
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 03 Dec 2026 05:26:46 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Status updated to picked_up\",\n  \"task\": {\n    \"_id\": \"6b10fcc0e6d7b06fe69b1eac\",\n    \"deliveryBoy\": \"6b10fb41e6d7b06fe69b1ea9\",\n    \"orderId\": \"2\",\n    \"restaurantId\": \"6b10f7fedf34e1534a4fabdb\",\n    \"pickupAddress\": \"Dhruv's Kitchen, Kalol\",\n    \"deliveryAddress\": \"Hostel, Kalol, Gujarat\",\n    \"items\": [\n      {\n        \"name\": \"Paneer Tikka\",\n        \"quantity\": 2,\n        \"_id\": \"6b10fcc0e6d7b06fe69b1ead\"\n      }\n    ],\n    \"status\": \"picked_up\",\n    \"responseAt\": \"2026-12-03T05:24:06.318Z\",\n    \"pickupStartedAt\": \"2026-12-03T05:24:50.243Z\",\n    \"arrivedAtRestaurantAt\": \"2026-12-03T05:25:45.125Z\",\n    \"pickedUpAt\": \"2026-12-03T05:26:46.066Z\",\n    \"deliveryStartedAt\": null,\n    \"deliveredAt\": null,\n    \"cancelledAt\": null,\n    \"createdAt\": \"2026-12-03T05:23:12.116Z\",\n    \"updatedAt\": \"2026-12-03T05:26:46.066Z\",\n    \"__v\": 0\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Start Delivery",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{riderToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/riders/delivery/{{taskId}}/start-delivery",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "riders",
+                "delivery",
+                "{{taskId}}",
+                "start-delivery"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Start Delivery",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/riders/delivery/{{taskId}}/start-delivery",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "riders",
+                    "delivery",
+                    "{{taskId}}",
+                    "start-delivery"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "726"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"2d6-7kg/2xI7BVzkMn4ghfvz5KH+rts\""
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 03 Dec 2026 05:27:42 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Status updated to out_for_delivery\",\n  \"task\": {\n    \"_id\": \"6b10fcc0e6d7b06fe69b1eac\",\n    \"deliveryBoy\": \"6b10fb41e6d7b06fe69b1ea9\",\n    \"orderId\": \"2\",\n    \"restaurantId\": \"6b10f7fedf34e1534a4fabdb\",\n    \"pickupAddress\": \"Dhruv's Kitchen, Kalol\",\n    \"deliveryAddress\": \"Hostel, Kalol, Gujarat\",\n    \"items\": [\n      {\n        \"name\": \"Paneer Tikka\",\n        \"quantity\": 2,\n        \"_id\": \"6b10fcc0e6d7b06fe69b1ead\"\n      }\n    ],\n    \"status\": \"out_for_delivery\",\n    \"responseAt\": \"2026-12-03T05:24:06.318Z\",\n    \"pickupStartedAt\": \"2026-12-03T05:24:50.243Z\",\n    \"arrivedAtRestaurantAt\": \"2026-12-03T05:25:45.125Z\",\n    \"pickedUpAt\": \"2026-12-03T05:26:46.066Z\",\n    \"deliveryStartedAt\": \"2026-12-03T05:27:42.547Z\",\n    \"deliveredAt\": null,\n    \"cancelledAt\": null,\n    \"createdAt\": \"2026-12-03T05:23:12.116Z\",\n    \"updatedAt\": \"2026-12-03T05:27:42.548Z\",\n    \"__v\": 0\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Arrive At Customer",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{riderToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/riders/delivery/{{taskId}}/arrive-customer",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "riders",
+                "delivery",
+                "{{taskId}}",
+                "arrive-customer"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Arrive At Customer",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/riders/delivery/{{taskId}}/arrive-customer",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "riders",
+                    "delivery",
+                    "{{taskId}}",
+                    "arrive-customer"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "734"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"2de-gyIbvIhcZbP0I14/ckf5ec7klkQ\""
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 03 Dec 2026 05:28:20 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Status updated to delivered\",\n  \"task\": {\n    \"_id\": \"6b10fcc0e6d7b06fe69b1eac\",\n    \"deliveryBoy\": \"6b10fb41e6d7b06fe69b1ea9\",\n    \"orderId\": \"2\",\n    \"restaurantId\": \"6b10f7fedf34e1534a4fabdb\",\n    \"pickupAddress\": \"Dhruv's Kitchen, Kalol\",\n    \"deliveryAddress\": \"Hostel, Kalol, Gujarat\",\n    \"items\": [\n      {\n        \"name\": \"Paneer Tikka\",\n        \"quantity\": 2,\n        \"_id\": \"6b10fcc0e6d7b06fe69b1ead\"\n      }\n    ],\n    \"status\": \"delivered\",\n    \"responseAt\": \"2026-12-03T05:24:06.318Z\",\n    \"pickupStartedAt\": \"2026-12-03T05:24:50.243Z\",\n    \"arrivedAtRestaurantAt\": \"2026-12-03T05:25:45.125Z\",\n    \"pickedUpAt\": \"2026-12-03T05:26:46.066Z\",\n    \"deliveryStartedAt\": \"2026-12-03T05:27:42.547Z\",\n    \"deliveredAt\": \"2026-12-03T05:28:20.376Z\",\n    \"cancelledAt\": null,\n    \"createdAt\": \"2026-12-03T05:23:12.116Z\",\n    \"updatedAt\": \"2026-12-03T05:28:20.377Z\",\n    \"__v\": 0\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Verify Order Status",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Verify Order Status",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/orders/{{orderId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "orders",
+                    "{{orderId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "237"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"ed-1pmf/iYoByXanR0CgBbcM0mbiXk\""
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 03 Dec 2026 05:35:50 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"order\": {\n    \"id\": 2,\n    \"restaurant_id\": \"6b10f7fedf34e1534a4fabdb\",\n    \"items\": [\n      {\n        \"name\": \"Paneer Tikka\",\n        \"quantity\": 2\n      }\n    ],\n    \"total_amount\": \"500.00\",\n    \"delivery_address\": \"Hostel, Kalol, Gujarat\",\n    \"status\": \"DELIVERED\",\n    \"created_at\": \"2026-12-03T05:13:58.696Z\"\n  }\n}"
+            }
+          ]
+        }
+      ],
+      "description": "Tests delivery task creation, acceptance, rejection, cancellation and the complete delivery lifecycle."
+    }
+  ]
+}
